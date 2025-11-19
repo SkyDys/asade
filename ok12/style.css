@@ -1,0 +1,91 @@
+/*
+ * File: style.css
+ * Gaya Lengkap: Dasar, Header Gambar, Navbar Scroll, dan Koreksi Margin
+ */
+
+/* 0. Koreksi Margin Bawaan Browser & Overflow */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    /* Penting: Mengatasi kemungkinan scrollbar horizontal yang tidak perlu */
+    overflow-x: hidden; 
+}
+
+/* 1. Gaya Dasar/Umum */
+.section-padding {
+    padding: 4rem 0;
+}
+
+.comment-item {
+    position: relative;
+}
+
+/* 2. Gaya untuk Header GAMBAR */
+.header-video {
+    position: relative;
+    height: 600px; /* TINGGI HEADER DITETAPKAN */
+    overflow: hidden;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    /* Penting: Menarik header ke atas untuk menempel di bawah navbar */
+    margin-top: -56px; 
+}
+
+/* Mengatur agar GAMBAR menutupi seluruh area header (full cover) */
+#headerImage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Memastikan gambar mengisi penuh (full cover) */
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1; 
+    /* Properti penting agar gambar mengisi kotak tanpa distorsi */
+    object-fit: cover; 
+    /* Memastikan gambar terpusat */
+    transform: translate(-50%, -50%); 
+}
+
+/* Overlay untuk meningkatkan kontras teks */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Lapisan hitam tipis */
+    z-index: 2; 
+}
+
+/* Konten Header (Teks & Tombol) */
+.header-content {
+    position: relative;
+    z-index: 3;
+    padding: 10rem 0; 
+}
+
+/* 3. Gaya Navbar Transparan Saat Di Atas */
+.navbar-scrolled-top {
+    background-color: transparent !important; 
+    box-shadow: none !important;
+    transition: background-color 0.5s, box-shadow 0.5s; 
+}
+
+/* 4. Gaya Navbar Saat Scroll (Warna Solid) */
+.navbar-scrolled {
+    background-color: #343a40 !important; /* Warna Dark Bootstrap */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+
+/* Gaya untuk gambar di dalam kolom profile */
+#profile .col-md-4 img {
+    /* Batasi ukuran maksimum agar tidak terlalu besar */
+    max-width: 200px;
+    height: auto; 
+    /* Penting: Ini menimpa potensi lebar 100% dari img-fluid jika container lebih besar */
+}

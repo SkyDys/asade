@@ -1,0 +1,18 @@
+CREATE DATABASE skull;
+
+USE skull;
+
+CREATE TABLE siswa (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nis INT,
+    nama VARCHAR(50),
+    kelas VARCHAR(50),
+    jurusan VARCHAR(25),
+    nilai1 INT,
+    nilai2 INT,
+    nilai3 INT,
+    nilai4 INT,
+    jumlah INT,
+    rata INT,
+    status VARCHAR(10)
+);
